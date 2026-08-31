@@ -1,0 +1,427 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080706">
+
+    <title>Ateş Kuyumcu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 25px 16px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    rgba(7,6,5,.97),
+                    rgba(7,6,5,.97)
+                ),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent 0px,
+                    transparent 28px,
+                    rgba(190,150,65,.035) 29px,
+                    transparent 30px
+                );
+
+            color: #eee5d2;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .025;
+
+            background-image:
+                linear-gradient(
+                    30deg,
+                    #d1aa5a 12%,
+                    transparent 12.5%,
+                    transparent 87%,
+                    #d1aa5a 87.5%
+                ),
+                linear-gradient(
+                    150deg,
+                    #d1aa5a 12%,
+                    transparent 12.5%,
+                    transparent 87%,
+                    #d1aa5a 87.5%
+                );
+
+            background-size: 75px 130px;
+        }
+
+        .container {
+            position: relative;
+
+            width: 100%;
+            max-width: 410px;
+
+            padding: 38px 22px 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1c1914,
+                    #0e0d0b
+                );
+
+            border: 1px solid #806432;
+            border-radius: 5px;
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,.7),
+                inset 0 0 35px rgba(190,150,65,.035);
+        }
+
+        .top-line {
+            width: 100%;
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    to right,
+                    transparent,
+                    #806432,
+                    #d0aa5d,
+                    #806432,
+                    transparent
+                );
+
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            text-align: center;
+        }
+
+        .brand h1 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 29px;
+            font-weight: 500;
+
+            color: #d0aa5d;
+
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            margin-top: 8px;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 12px;
+            letter-spacing: 2px;
+
+            color: #8f8778;
+        }
+
+        .divider {
+            width: 55px;
+            height: 1px;
+
+            margin: 22px auto;
+
+            background: #9d7a3d;
+        }
+
+        .info-box {
+            margin-bottom: 12px;
+
+            padding: 15px;
+
+            background: rgba(255,255,255,.015);
+
+            border: 1px solid #423724;
+            border-radius: 4px;
+        }
+
+        .label {
+            margin-bottom: 7px;
+
+            color: #a98748;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .value {
+            color: #eee5d2;
+
+            font-size: 14px;
+            line-height: 1.45;
+
+            word-break: break-word;
+        }
+
+        .iban {
+            font-family: "Courier New", monospace;
+
+            color: #d6bd87;
+
+            letter-spacing: .7px;
+        }
+
+        .copy-btn {
+            width: 100%;
+
+            margin-top: 10px;
+            padding: 10px;
+
+            border: 1px solid #70572d;
+            border-radius: 3px;
+
+            background: #17140f;
+            color: #b99755;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 1px;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .copy-btn:active {
+            background: #a7813e;
+            color: #0b0906;
+        }
+
+        .copy-btn.copied {
+            background: #a7813e;
+            color: #0b0906;
+        }
+
+        .bottom-line {
+            width: 100%;
+            height: 1px;
+
+            margin-top: 23px;
+
+            background:
+                linear-gradient(
+                    to right,
+                    transparent,
+                    #604b27,
+                    transparent
+                );
+        }
+
+        .signature {
+            margin-top: 12px;
+
+            text-align: center;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 9px;
+
+            letter-spacing: 1.2px;
+
+            color: #514b40;
+
+            opacity: .75;
+        }
+
+        @media (max-width: 380px) {
+
+            .container {
+                padding: 32px 17px 22px;
+            }
+
+            .brand h1 {
+                font-size: 25px;
+            }
+
+            .value {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-line"></div>
+
+    <div class="brand">
+        <h1>Ateş Kuyumcu</h1>
+        <p>ÖDEME BİLGİLERİ</p>
+    </div>
+
+    <div class="divider"></div>
+
+
+    <!-- İSİM SOYİSİM -->
+
+    <div class="info-box">
+
+        <div class="label">
+            Hesap Sahibi
+        </div>
+
+        <div class="value" id="isim">
+            İSİM SOYİSİM
+        </div>
+
+        <button
+            class="copy-btn"
+            onclick="copyText('isim', this)"
+        >
+            KOPYALA
+        </button>
+
+    </div>
+
+
+    <!-- ŞİRKET ADI -->
+
+    <div class="info-box">
+
+        <div class="label">
+            Şirket / Ticari Unvan
+        </div>
+
+        <div class="value" id="sirket">
+            ŞİRKET ADI
+        </div>
+
+        <button
+            class="copy-btn"
+            onclick="copyText('sirket', this)"
+        >
+            KOPYALA
+        </button>
+
+    </div>
+
+
+    <!-- IBAN -->
+
+    <div class="info-box">
+
+        <div class="label">
+            IBAN
+        </div>
+
+        <div class="value iban" id="iban">
+            TR00 0000 0000 0000 0000 0000 00
+        </div>
+
+        <button
+            class="copy-btn"
+            onclick="copyText('iban', this)"
+        >
+            KOPYALA
+        </button>
+
+    </div>
+
+
+    <!-- AÇIKLAMA -->
+
+    <div class="info-box">
+
+        <div class="label">
+            Açıklama
+        </div>
+
+        <div class="value" id="aciklama">
+            ÖDEME AÇIKLAMASI
+        </div>
+
+        <button
+            class="copy-btn"
+            onclick="copyText('aciklama', this)"
+        >
+            KOPYALA
+        </button>
+
+    </div>
+
+
+    <div class="bottom-line"></div>
+
+    <div class="signature">
+        @beratcxdt
+    </div>
+
+</div>
+
+
+<script>
+
+function copyText(id, button) {
+
+    const element = document.getElementById(id);
+
+    const text = element.innerText.trim();
+
+    navigator.clipboard.writeText(text).then(function () {
+
+        const oldText = button.innerText;
+
+        button.innerText = "KOPYALANDI ✓";
+
+        button.classList.add("copied");
+
+        setTimeout(function () {
+
+            button.innerText = oldText;
+
+            button.classList.remove("copied");
+
+        }, 1400);
+
+    }).catch(function () {
+
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        document.execCommand("copy");
+
+        textarea.remove();
+
+        button.innerText = "KOPYALANDI ✓";
+
+        setTimeout(function () {
+            button.innerText = "KOPYALA";
+        }, 1400);
+
+    });
+}
+
+</script>
+
+</body>
+</html>
+```
